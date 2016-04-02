@@ -1,5 +1,3 @@
-# Dependency Injection
-
 The approach I would recommend would be to inject your DI / IOC container into your repositories, and then you can inject whatever is needed into your model objects.  The final parameter of ObjectMapper::create() allows you to add additional dependencies to your Repositories.
 
 ```php
