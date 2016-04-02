@@ -1,4 +1,4 @@
-Foreign relationships can be loaded onto an array of data objects via a method calls on ObjectMapper.
+Foreign relationships can be loaded onto an array of data objects via a method calls on ObjectMapper.  Below are the steps for loading each type of relationship.  On each relationship loading method there are optional parameters to define the name of the needed link column(s) / getters.
 
 ## Many to One
 1. Loading Object must have a getter for the id of the foreign object.
@@ -50,4 +50,27 @@ Then in the code retrieving the objects:
 ```php
 $objects = $orm->findBy(MyObject::class, [...]);
 $orm->loadMany($objects, ForeignObject::class); 
+```
+
+## Many to Many
+1. Loading Object must have a setter for the foreign objects.
+2. There must be a link table with myObjectId and foreignObjectId
+3. Call $objectMapper->loadManyToMany($objects, ForeignObject::class, 'link_table')
+
+```php
+class MyObject extends DataObject
+{
+   /**
+   * @param ForeignObject[] $objects
+   */
+   public function setForegnObjects(array $object)
+   //..
+}
+```
+
+Then in the code retrieving the objects:
+
+```php
+$objects = $orm->findBy(MyObject::class, [...]);
+$orm->loadManyToMany($objects, ForeignObject::class, 'link_table'); 
 ```
