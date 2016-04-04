@@ -1,6 +1,6 @@
 ## Cache Implementation
 
-Corma requires a Cache that extends CacheProvider from DoctrinCache.  If you don't provide a cache an in memory ArrayCache is used.  We recommend choosing a external cache (i.e Redis or Memcache) and combining it with an ArrayCache for the best performance.  This is done in the doctrine caching classes via a ChainCache.
+Corma requires a Cache that extends CacheProvider from DoctrinCache.  If you don't provide a cache an in memory ArrayCache is used.  Using an external cache (i.e Redis or Memcache) and combining it with an ArrayCache will provide the best performance for most use cases.  This is done in the doctrine caching classes via a ChainCache.
 
 ```php
 $caches = [new ArrayCache()];
@@ -11,6 +11,10 @@ $redisCache->setRedis($redis);
 $caches[] = $redisCache;
 $chainCache = new ChainCache($caches);
 ```
+
+## Objects cached by id
+
+The default repository implementation uses a identity map pattern to store objects by id once they are loaded by id.  This reduces both cache and database accesses.  This does not use the cache, just a ordinary php array.
 
 ## Using Cache
 
