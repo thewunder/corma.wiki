@@ -16,3 +16,4 @@ $additionaDependencies = [$myDIContainer];
 $orm = ObjectMapper::create($db, new EventDispatcher(), ['YourNamespace\\Dataobjects'], $cache, $additionalDependencies);
 ```
 
+Now add your model objects to YourNamespace\Dataobjects and your repositories to YourNamespace\Dataobjects\Repository and you are ready to go!
