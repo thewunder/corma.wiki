@@ -1,4 +1,4 @@
-Corma supports a simple array-based query syntax everywhere that a where query is accepted.  The array keys define the column, while the value specifies the value to query for.  The column can optionally declare a comparison operator (=, <, >, <=, >=, <>, !=).  If an array is specified for the value it translates to an IN() clause.
+Corma supports a simple array-based query syntax everywhere that a where query is accepted.  The array keys define the column, while the value specifies the value to query for.  The column can optionally declare a comparison operator (=, <, >, <=, >=, <>, !=, LIKE).  If an array is specified for the value it translates to an IN() clause.
 
 ```php
 $objects = $orm->findBy(MyObject::class, ['columnA'=>'A', 'columnB >'=> 10, 'columnC' => null, 'inColumn'=>[1,2,3]]);
