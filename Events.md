@@ -1,5 +1,3 @@
-## Events
-
 Symfony events are dispatched for every stage of the object lifecycle. ObjectName here is the class without namespace.
 
 1. DataObject.beforeSave
