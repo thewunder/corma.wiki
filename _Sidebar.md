@@ -7,3 +7,4 @@
 1. [Lazy Loading](https://github.com/thewunder/corma/wiki/Lazy-Loading)
 1. [Events](https://github.com/thewunder/corma/wiki/Events)
 1. [Caching](https://github.com/thewunder/corma/wiki/Caching)
+1. [Frequently Asked Questions](https://github.com/thewunder/corma/wiki/FAQ)
