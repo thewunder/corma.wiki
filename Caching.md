@@ -1,6 +1,6 @@
 ## Cache Implementation
 
-Corma requires a Cache that extends CacheProvider from DoctrinCache.  If you don't provide a cache an in memory ArrayCache is used.  Using an external cache (i.e Redis or Memcache) and combining it with an ArrayCache will provide the best performance for most use cases.  This is done in the doctrine caching classes via a ChainCache.
+Corma requires a Cache that extends CacheProvider from doctrine/cache.  If you don't provide a cache an in memory ArrayCache is used.  Using an external cache (i.e Redis or Memcache) and combining it with an ArrayCache will provide the best performance for most use cases.  This is done in the doctrine caching classes via a ChainCache.
 
 ```php
 $caches = [new ArrayCache()];
