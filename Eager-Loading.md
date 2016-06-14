@@ -81,7 +81,7 @@ But what if you need to load objects on the objects you just loaded?  These meth
 
 ```php
 $objects = $orm->findBy(MyObject::class, [...]);
-$loadedForegnObjects = $orm->loadOne($objects, ForeignObject::class);
-$loadedExampleObjects = $orm->loadMany($loadedForegnObjects, ExampleObject::class);
+$loadedForeignObjects = $orm->loadOne($objects, ForeignObject::class);
+$loadedExampleObjects = $orm->loadMany($loadedForeignObjects, ExampleObject::class);
 $orm->loadOne($loadedExampleObjects, AnotherObject::class);
 ```
