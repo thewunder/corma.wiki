@@ -35,3 +35,32 @@ class YourDataObjectRepository extend ObjectRepository
    }
 }
 ``` 
+
+## Unit Of Work
+
+Outside of your repositories you can easily wrap code in a transaction using a unit of work.
+
+```php
+class YourClass
+{
+    public function yourFunction()
+    {
+        //Create / retrieve some data objects...
+        
+        //functional style
+        $this->corma->unitOfWork()->executeTransaction(function() use($object1, $object2) {
+            $this->corma->save($object1);
+            $object2->setObjectId($object1->getId());
+            $this->corma->save($object2);
+        });
+        
+        //doctrine style
+        $unitOfWork = $this->corma->unitOfWork();
+        
+        $unitOfWork->save($object1);
+        $unitOfWork->save($object2);
+        $unitOfWork->delete($object3);
+        $unitOfWork->flush(); //actually does the saves and delete in a transaction
+    }
+}
+```
