@@ -1,13 +1,13 @@
-Corma supports a simple array-based query syntax everywhere that a where query is accepted.  The array keys define the column, while the value specifies the value to query for.  The column can optionally declare a comparison operator (=, <, >, <=, >=, <>, !=, LIKE).  If an array is specified for the value it translates to an IN() (or NOT IN() if <> or != is used) clause.
+Corma supports a simple array-based query syntax everywhere that a where query is accepted.  The array keys define the column, while the value specifies the value to query for.  The column can optionally declare a comparison operator (=, <, >, <=, >=, <>, !=, LIKE, NOT LIKE, BETWEEN, NOT BETWEEN).  If an array is specified for the value it translates to an IN() (or NOT IN() if <> or != is used) clause.
 
 ```php
-$objects = $orm->findBy(MyObject::class, ['columnA'=>'A', 'columnB >'=> 10, 'columnC' => null, 'inColumn'=>[1,2,3]]);
+$objects = $orm->findBy(MyObject::class, ['columnA'=>'A', 'columnB >'=> 10, 'columnC' => null, 'inColumn'=>[1,2,3], 'betweenColumn BETWEEN'=>[2, 10]]);
 ```
 
 Would translate to roughly the following SQL:
 
 ```sql
-SELECT * FROM my_objects main WHERE columnA = 'A' AND columnB > 10 AND columnC IS NULL AND inColumn IN(1,2,3)
+SELECT * FROM my_objects main WHERE columnA = 'A' AND columnB > 10 AND columnC IS NULL AND inColumn IN(1,2,3) AND betweenColumn BETWEEN 2 AND 10
 ```
 
 While this handles the most common use cases, you will need to work with the Doctrine QueryBuilder directly for the following scenarios:
