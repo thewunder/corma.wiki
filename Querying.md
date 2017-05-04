@@ -28,7 +28,7 @@ In that case you can use the Corma QueryHelper to start your query, and then man
 public function findBySomething($value)
 {
     $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['a.columnName'=>$value])
-    $qb->join('main', AnotherObject::getTableName(), 'a', 'main.id = a.myObjectId')
+    $qb->join('main', $this->getTableName(AnotherObject::class), 'a', 'main.id = a.myObjectId')
         ->groupBy('main.id');
     return $this->fetchAll($qb);
 }
