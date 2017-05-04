@@ -1,4 +1,4 @@
-Saving and deleting objects in Corma is very easy.  Create your object via create(), set  call the save() or saveAll() methods on the ObjectMapper to insert or update your objects, call delete() or deleteAll() to delete objects.  Unlike Doctrine ORM, everything is executed immediately, there is no flush method.
+Saving and deleting objects in Corma is very easy.  Create your object via create(), call setters to set data, and call the save() or saveAll() methods on the ObjectMapper to insert or update your objects, call delete() or deleteAll() to delete objects.  Unlike Doctrine ORM, everything is executed immediately, there is no flush method.
 
 ```php
 $object = $orm->create(YourDataObject::class);
@@ -29,7 +29,8 @@ class YourDataObjectRepository extend ObjectRepository
    {
       $this->saveWith($object, function(array $objects){
             $saver = $this->objectMapper->getRelationShipSaver();
-            $saver->saveMany($objects, OtherObject::class);
+            $saver->saveOne($objects, MyObject::class);  //One-to-one relationship
+            $saver->saveMany($objects, OtherObject::class); //One-to-many relationship
             $saver->saveManyToMany($objects, SomeOtherObject::class, 'link_table');
       });
    }
