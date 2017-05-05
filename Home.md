@@ -1,5 +1,7 @@
 Corma documentation:
 
+The following documentation is for version 3.0 of Corma.
+
 1. [Installation and Setup](https://github.com/thewunder/corma/wiki/Installation-and-Setup)
 1. [Object Conventions](https://github.com/thewunder/corma/wiki/Object-Conventions)
 1. [Dependency Injection](https://github.com/thewunder/corma/wiki/Dependency-Injection)
