@@ -3,6 +3,7 @@
 1. [Dependency Injection](https://github.com/thewunder/corma/wiki/Dependency-Injection)
 1. [Saving and Deleting](https://github.com/thewunder/corma/wiki/Saving-and-Deleting)
 1. [Querying](https://github.com/thewunder/corma/wiki/Querying)
+1. [Pagination](https://github.com/thewunder/corma/wiki/Pagination)
 1. [Eager Loading](https://github.com/thewunder/corma/wiki/Eager-Loading)
 1. [Lazy Loading](https://github.com/thewunder/corma/wiki/Lazy-Loading)
 1. [Events](https://github.com/thewunder/corma/wiki/Events)
