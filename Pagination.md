@@ -27,7 +27,7 @@ And then to use it, simply call PagedQuery::getResults($page) with the page numb
 $repository = $orm->getRepository(MyObject::class);
 $pagedQuery = $repository->fetchSomething();
 
-$pageNumber = 1 //1 is the first page
+$pageNumber = 1; //1 is the first page
 $objects = $pagedQuery->getResults($pageNumber);
 
 ```
