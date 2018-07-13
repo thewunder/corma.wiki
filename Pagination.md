@@ -19,7 +19,7 @@ class MyObjectRepository extends ObjectRepository
 
 ```
 
-And then to use it, simply call PagedQuery::getResults($page) with the page number to get an array of your objects.
+And then to use it, use it as a iterator or call PagedQuery::getResults($page) with the page number to get an array of your objects.
 
 ```php
 
@@ -27,7 +27,12 @@ And then to use it, simply call PagedQuery::getResults($page) with the page numb
 $repository = $orm->getRepository(MyObject::class);
 $pagedQuery = $repository->fetchSomething();
 
-$pageNumber = 1; //1 is the first page
-$objects = $pagedQuery->getResults($pageNumber);
+//use results directly in foreach
+foreach($pagedQuery as $objects) {
+    //do something with each page of results
+}
+
+//or you can retrieve a specific page (1 is the first page)
+$objects = $pagedQuery->getResults(1);
 
 ```
