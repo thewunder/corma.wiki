@@ -14,7 +14,6 @@ While this handles the most common use cases, you will need to work with the Doc
 
 1. Joins
 1. You need an OR in your where clause
-1. You need to query for more than one condition on the same column
 1. Group by statements
 1. Having statements
 
