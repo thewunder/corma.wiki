@@ -7,7 +7,7 @@ $orm = ObjectMapper::withDefaults($db, $dispatcher, $cache, $annotationReader, [
 
 
 ## The Old Way
-The final parameter of ObjectMapper::withDefaults() allows you to add additional dependencies to your Repositories. You can use this to pass your DI container into your repositories. This essentially makes all your repositories "Container Aware" and delegates the DI of the data object they deal with to the repository class.
+The dependencies parameter of ObjectMapper::withDefaults() allows you to add additional dependencies to your Repositories. You can use this to pass your DI container into your repositories. This essentially makes all your repositories "Container Aware" and delegates the DI of the data object they deal with to the repository class.
 
 ```php
 $orm = ObjectMapper::withDefaults($db, $dispatcher, $cache, $annotationReader, [$myContainer]);
