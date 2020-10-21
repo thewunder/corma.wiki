@@ -1,7 +1,16 @@
-The approach I would recommend would be to inject your DI / IOC container into your repositories, and then you can inject whatever is needed into your model objects.  The final parameter of ObjectMapper::withDefaults() allows you to add additional dependencies to your Repositories.
+## The Right Way
+Corma allows you to provide a PSR-11 compatible dependency injection container to instantiate both your data objects and their repositories. The full class name of your date object or repository must resolve to a new instance of the class, if it does not it will attempt to instantiate your data objects without dependencies and your repository class with the same "default" dependencies of ObjectRepository. 
 
 ```php
-$orm = ObjectMapper::withDefaults($db, $dispatcher, $cache, $annotationReader, [$myContainer])
+$orm = ObjectMapper::withDefaults($db, $dispatcher, $cache, $annotationReader, [], $myContainer);
+```
+
+
+## The Old Way
+The final parameter of ObjectMapper::withDefaults() allows you to add additional dependencies to your Repositories. You can use this to pass your DI container into your repositories. This essentially makes all your repositories "Container Aware" and delegates the DI of the data object they deal with to the repository class.
+
+```php
+$orm = ObjectMapper::withDefaults($db, $dispatcher, $cache, $annotationReader, [$myContainer]);
 ```
 
 Then in your repository class setting the $objectDependencies property will then inject all instances of your data objects with the configured dependencies.
