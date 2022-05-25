@@ -1,5 +1,5 @@
 Corma is a convention-over-configuration framework, and thus reduces necessary configuration and encourages consistency.
-In version 3.x all of these conventions can be changed both on a global level, and on an individual object basis.
+All of these conventions can be changed both on a global level, and on an individual object basis.
 
 Corma uses the following default conventions:
 
@@ -15,13 +15,11 @@ Repositories must abide by the following rules:
 Customizing an Object
 ---------------------
 
-The table name and primary key are easily customizable via annotations.  This requires that your Corma instance was created with a AnnotationReader.
+The table name and primary key are easily customizable via attributes.
 
 ```php
-/**
- * @table custom_table
- * @identifier custom_primary_key
- */
+#[DbTable('custom_table')]
+#[IdColumn('custom_id')]
 class MyObject 
 {
     //Object properties and methods..
@@ -71,7 +69,7 @@ $objectFactory = new AutoDepencencyFactory();
 
 $objectManagerFactory = new ObjectManagerFactory($hydrator, $identfier, $tableConvention, $objectFactory);
 $objectRepositoryFactory = new ObjectRepositoryFactory();
-$cache = new ArrayCache();
+$cache = new Psr16Cache();
 $queryHelper = new MySQLQueryHelper($dbConnection, $cache);
 $orm = new ObjectMapper($queryHelper, $objectRepositoryFactory, $objectManagerFactory, new Inflector());
 $objectRepositoryFactory->setDependencies([$dbConnection, $orm, $cache]);
