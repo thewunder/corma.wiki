@@ -1,15 +1,14 @@
 ## Cache Implementation
 
-Corma requires a Cache that extends CacheProvider from doctrine/cache.  If you don't provide a cache an in memory ArrayCache is used.  Using an external cache (i.e Redis or Memcache) and combining it with an ArrayCache will provide the best performance for most use cases.  This is done in the doctrine caching classes via a ChainCache.
+Corma accepts any Cache that the PSR-16 simple cache interface.  If you don't provide a cache an in memory array based cache is used.  We recommend using Symfony cache with an external cache (i.e Redis or Memcache) and combining it with an array cache to provide the best performance for most use cases.  This is done in the Symfony caching classes via a ChainAdapter.
 
 ```php
-$caches = [new ArrayCache()];
+$caches = [new ArrayAdapter()];
 $redis = new \Redis();
 $redis->connect($host);
-$redisCache = new RedisCache();
-$redisCache->setRedis($redis);
-$caches[] = $redisCache;
-$chainCache = new ChainCache($caches);
+$caches[] = new RedisAdapter($redis);
+$chainCache = new ChainAdapter($caches);
+$cache = new Psr16Cache($chainCache);
 ```
 
 ## Objects cached by id
@@ -24,7 +23,6 @@ By default Corma will only use the cache to store table metadata only.  The cach
 
 This class caches individual objects by id, by default for 24 hours.  The find() and findByIds() method both check cache before querying the database.
 
-### ReadOnlyObjectRepository
+### AggressiveCachingObjectRepository
 
-Repository that aggressively caches its results (in a single cache entry) and does not permit saving or deleting.  The find(), findByIds(), and findAll() methods operate exclusively from cache once the cache is warm. This class is not meant for large tables as the entire table is loaded into memory and cache.
-
+Repository that aggressively caches its results in a single cache entry.  The find(), findByIds(), and findAll() methods operate exclusively from cache once the cache is warm. This class is not meant for large tables as the entire table is loaded into cache.
