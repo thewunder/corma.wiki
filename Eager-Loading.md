@@ -74,6 +74,33 @@ class MyObject
 }
 ```
 
+
+## Polymorphic
+1. Loading object must have a setter for the polymorphic object.
+2. Loading object must have a getter for the id and class columns.
+3. Property must have the Polymorphic attribute.
+4. All classes to be loaded must be in the same namespace as the loading class or be in the namespace provided to the attribute.
+
+```php
+class MyObject
+{
+   #[Polymorphic()]
+   private ?BaseClass $polymorphic = null;
+   
+   private ?int $polymorphicId = null;
+   private ?string $polymorphicClass = null;
+
+   public function setPolymorphic(BaseClass $object)
+   //...
+   
+   public function getPolymorphicId(): ?int
+   //...
+   
+   public function getPolymorphicClass(): ?string
+   //...
+}
+```
+
 ## Chaining Loads
 
 But what if you need to load objects on the objects you just loaded?  These methods return the loaded objects, so you can chain load calls like the following example:
