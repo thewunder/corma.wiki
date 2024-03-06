@@ -3,13 +3,13 @@ Corma doesn't automatically do any lazy loading.  This is by design, the main pe
 And in your data object:
 
 ```php
-class MyObject extends DataObject 
+class MyObject
 {
 
 protected ?AssociatedObject $associatedObject = null;
 protected ?int $associatedObjectId = null;
 
-public function __construct(private ObjectMapper $orm)
+public function __construct(private readonly ObjectMapper $orm)
 {
 }
 

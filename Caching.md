@@ -17,7 +17,7 @@ The default repository implementation uses a identity map pattern to store objec
 
 ## Using Cache
 
-By default Corma will only use the cache to store table metadata only.  The cache is injected into all your repositories, so you can use it to do your own caching.  In addition we provide two base repository classes to make it easy to cache your objects and reduce the number of database queries.
+By default, Corma will only use the cache to store table metadata only.  The cache is injected into all your repositories, so you can use it to do your own caching.  In addition, we provide two base repository classes to make it easy to cache your objects and reduce the number of database queries.
 
 ### CachingObjectRepository
 
