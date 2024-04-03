@@ -24,11 +24,11 @@ In that case you can use the Corma QueryHelper to start your query, and then man
 * @param string $value
 * @return MyObject[]
 */
-public function findBySomething($value)
+public function findWithJoin($value)
 {
-    $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['a.columnName'=>$value])
-    $qb->join('main', $this->getTableName(AnotherObject::class), 'a', 'main.id = a.myObjectId')
-        ->groupBy('main.id');
+    $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['pwr.columnName'=>$value])
+    $alias = $this->join($qb, 'propertyWithRelationship') //alias is first letter of each word in a camel case property name
+    $qb->groupBy('main.id');
     return $this->fetchAll($qb);
 }
 
