@@ -19,7 +19,7 @@ $orm->deleteAll($objects);
 
 ## Saving Associated Entities
 
-By default Corma's save() and saveAll() repository methods do not save any associations. To save related entities, extend saveRelationships on your object's repository, and return a closure using RelationshipManager that will be used in save and saveAll to efficiently and safely persist child objects to the database.
+By default, Corma's save() and saveAll() repository methods do not save any associations. To save related entities, extend saveRelationships on your object's repository, and return a closure using RelationshipManager that will be used in save and saveAll to efficiently and safely persist child objects to the database.
 
 ```php
 class YourDataObjectRepository extends ObjectRepository 
@@ -51,12 +51,14 @@ The behavior specified in your repository can be overridden when calling save or
 $object = $orm->create(YourDataObject::class);
 $object->setOtherObject($otherObject);
 
-//only save otherObject, and manyObject changes
+//Save all relationships
+$orm->save($object, '*');
+
+//Only save otherObject, and manyObject changes
 $orm->save($object, 'otherObject', 'manyObjects');
 
 //Or don't save any relationships
 $orm->save($object, null);
-
 ```
 
 ## Unit Of Work

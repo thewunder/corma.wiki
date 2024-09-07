@@ -5,10 +5,10 @@ MethodNotImplementedException will be thrown. All relationships can be loaded by
 
 ```php
 $objects = $orm->findBy(MyObject::class, [...]);
-$orm->load($objects, 'propertyToLoad'); 
+$orm->load($objects, 'propertyToLoad', 'secondProperty'); 
 
-//Or, to load all relationships
-$orm->loadAll($objects);
+//Or to load all relationships
+$orm->load($objects, '*');
 ```
 
 ## One to One / Many to One
@@ -103,6 +103,8 @@ class MyObject
    //...
 }
 ```
+
+
 
 ## Chaining Loads
 
