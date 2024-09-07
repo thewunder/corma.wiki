@@ -1,6 +1,6 @@
 1. Is Corma a full-featured ORM?
 
-    Yes, It can efficiently load and persist an object graph with one-to-one, one-to-many, and many-to many relationships.
+    Yes, It can efficiently load and persist an object graph with one-to-one, one-to-many, and many-to-many relationships.
 
 1. Is Corma really high-performance?
 

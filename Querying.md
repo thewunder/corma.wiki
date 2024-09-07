@@ -19,15 +19,41 @@ While this handles the most common use cases, you will need to work with the Doc
 
 In that case you can use the Corma QueryHelper to start your query, and then manipulate the QueryBuilder in your repository methods.
 
+Because your relationships define what foreign columns / join tables exist, it can join any relationship by specifying the relationship name.
+
 ```php
+
+class MyObject {
+
+    #[OneToMany(OtherObject::class)]
+    private array $propertyWithRelationships;
+
+    public function setPropertyWithRelationships(array $otherObjects): void {
+        $this->propertyWithRelationships = $otherObjects;
+    }
+    
+    public function getPropertyWithRelationships(): array {
+        return $this->propertyWithRelationships
+    }
+}
+
+
+
+
+```
+
+And join to the other_objects table in your repository. 
+
+```php
+
 /**
-* @param string $value
+* Repository method
 * @return MyObject[]
 */
-public function findWithJoin($value)
+public function findWithJoin(string $value): array
 {
     $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['pwr.columnName'=>$value])
-    $alias = $this->join($qb, 'propertyWithRelationship') //alias is first letter of each word in a camel case property name
+    $alias = $this->join($qb, 'propertyWithRelationships') //alias is first letter of each word in a camel case property name
     $qb->groupBy('main.id');
     return $this->fetchAll($qb);
 }

@@ -24,11 +24,23 @@ By default Corma's save() and saveAll() repository methods do not save any assoc
 ```php
 class YourDataObjectRepository extends ObjectRepository 
 {
-   protected function saveRelationships(): ?\Closure
+   protected function saveRelationships(): array|\Closure|null
    {
       return function(array $objects) {
+            // Save all relationships specified in YourDataObject
             $this->objectMapper->getRelationshipManager()->saveAll($objects);
       });
+   }
+}
+```
+
+```php
+class YourDataObjectRepository extends ObjectRepository 
+{
+   protected function saveRelationships(): array|\Closure|null
+   {
+      // save only the otherObject relationship by default
+      return ['otherObject'];
    }
 }
 ```
@@ -39,14 +51,11 @@ The behavior specified in your repository can be overridden when calling save or
 $object = $orm->create(YourDataObject::class);
 $object->setOtherObject($otherObject);
 
-//only save OtherObject changes
-$orm->save($objects, function(array $objects) {
-    $saver = $this->objectMapper->getRelationShipSaver();
-    $saver->saveMany($objects, OtherObject::class); //One-to-many relationship
-});
+//only save otherObject, and manyObject changes
+$orm->save($object, 'otherObject', 'manyObjects');
 
 //Or don't save any relationships
-$orm->save($objects, null);
+$orm->save($object, null);
 
 ```
 
