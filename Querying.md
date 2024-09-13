@@ -52,8 +52,10 @@ And join to the other_objects table in your repository.
 */
 public function findWithJoin(string $value): array
 {
-    $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['pwr.columnName'=>$value])
+    $qb = $this->queryHelper->buildSelectQuery($this->getTableName(), 'main.*', ['pwr.columnName'=>$value, 'rooc.columnName'=>'otherValue'])
     $alias = $this->join($qb, 'propertyWithRelationships') //alias is first letter of each word in a camel case property name
+    //Then do a left join to another property from the foreign table
+    $this->join($qb, 'relationshipOnOtherClass', OtherClass::class, $alias, type: JoinType::LEFT)
     $qb->groupBy('main.id');
     return $this->fetchAll($qb);
 }
